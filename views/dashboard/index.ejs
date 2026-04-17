@@ -1,0 +1,35 @@
+<div class="flex items-center justify-between">
+  <div>
+    <h1 class="text-2xl font-semibold text-gray-900">Dashboard</h1>
+    <p class="text-sm text-gray-500 mt-1">Welcome back, <%= currentUser.fullName %>.</p>
+  </div>
+  <div class="text-xs text-gray-400">
+    Plan: <span class="font-medium text-gray-700 capitalize"><%= tenant.subscription_plan %></span>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+  <% const cards = [
+    { label: 'Conversations', value: stats.conversations, hint: 'Open + pending' },
+    { label: 'Contacts',      value: stats.contacts,      hint: 'Across all lists' },
+    { label: 'Campaigns',     value: stats.campaigns,     hint: 'Active & scheduled' },
+    { label: 'Templates',     value: stats.templates,     hint: 'Approved by Meta' }
+  ]; %>
+  <% cards.forEach(c => { %>
+    <div class="card p-5">
+      <div class="text-xs uppercase tracking-wider text-gray-400"><%= c.label %></div>
+      <div class="mt-2 text-3xl font-semibold text-gray-900"><%= c.value %></div>
+      <div class="mt-1 text-xs text-gray-500"><%= c.hint %></div>
+    </div>
+  <% }); %>
+</div>
+
+<div class="card p-6 mt-6">
+  <h2 class="text-lg font-semibold text-gray-900">Getting started</h2>
+  <ol class="mt-4 space-y-3 text-sm text-gray-700 list-decimal list-inside">
+    <li>Connect your WhatsApp Business number in <span class="font-medium">Settings → WhatsApp</span>.</li>
+    <li>Import your contacts as a CSV.</li>
+    <li>Create your first message template and submit it for approval.</li>
+    <li>Invite teammates and assign them to the Team Inbox.</li>
+  </ol>
+</div>

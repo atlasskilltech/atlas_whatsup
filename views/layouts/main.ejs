@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="h-full bg-gray-50">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= (typeof title !== 'undefined' ? title + ' — ' : '') + appName %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="h-full font-sans text-gray-900 antialiased">
+  <div x-data="{ sidebarOpen: true }" class="flex h-full">
+    <%- include('../partials/sidebar') %>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <%- include('../partials/topbar') %>
+
+      <main class="flex-1 overflow-y-auto">
+        <%- include('../partials/flash') %>
+        <div class="p-6 max-w-7xl mx-auto w-full">
+          <%- body %>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</body>
+</html>

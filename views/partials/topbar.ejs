@@ -1,0 +1,32 @@
+<header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 shrink-0">
+  <div>
+    <% if (typeof tenant !== 'undefined' && tenant) { %>
+      <div class="text-xs uppercase tracking-wider text-gray-400">Workspace</div>
+      <div class="text-sm font-medium text-gray-800"><%= tenant.business_name %></div>
+    <% } %>
+  </div>
+
+  <div class="flex items-center gap-4" x-data="{ menu: false }">
+    <% if (currentUser) { %>
+      <button type="button" @click="menu = !menu" class="flex items-center gap-2 focus:outline-none">
+        <div class="w-9 h-9 rounded-full bg-brand-600 text-white grid place-items-center text-sm font-semibold">
+          <%= (currentUser.fullName || '?').charAt(0).toUpperCase() %>
+        </div>
+        <div class="text-left hidden sm:block">
+          <div class="text-sm font-medium text-gray-800"><%= currentUser.fullName %></div>
+          <div class="text-xs text-gray-500 capitalize"><%= currentUser.role %></div>
+        </div>
+      </button>
+
+      <div x-show="menu" @click.outside="menu = false" x-cloak
+           class="absolute right-6 top-14 w-48 bg-white rounded-lg border border-gray-200 shadow-lg py-1 z-20">
+        <div class="px-3 py-2 text-xs text-gray-500 border-b border-gray-100 truncate"><%= currentUser.email %></div>
+        <form method="POST" action="/auth/logout">
+          <button type="submit" class="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50">
+            Sign out
+          </button>
+        </form>
+      </div>
+    <% } %>
+  </div>
+</header>

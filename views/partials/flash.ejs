@@ -1,0 +1,13 @@
+<% if (flash && (flash.success.length || flash.error.length || flash.info.length)) { %>
+  <div class="px-6 pt-4 space-y-2 max-w-7xl mx-auto w-full">
+    <% flash.success.forEach(msg => { %>
+      <div class="rounded-lg bg-green-50 border border-green-200 text-green-800 px-4 py-2 text-sm"><%= msg %></div>
+    <% }); %>
+    <% flash.error.forEach(msg => { %>
+      <div class="rounded-lg bg-red-50 border border-red-200 text-red-800 px-4 py-2 text-sm"><%= msg %></div>
+    <% }); %>
+    <% flash.info.forEach(msg => { %>
+      <div class="rounded-lg bg-blue-50 border border-blue-200 text-blue-800 px-4 py-2 text-sm"><%= msg %></div>
+    <% }); %>
+  </div>
+<% } %>

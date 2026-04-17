@@ -1,0 +1,41 @@
+<aside
+  :class="sidebarOpen ? 'w-64' : 'w-16'"
+  class="bg-brand-800 text-gray-100 flex flex-col transition-all duration-200 shrink-0">
+
+  <div class="h-16 flex items-center gap-2 px-4 border-b border-brand-700">
+    <div class="w-8 h-8 rounded-lg bg-brand-500 text-white grid place-items-center font-bold">A</div>
+    <span x-show="sidebarOpen" class="font-semibold truncate"><%= appName %></span>
+  </div>
+
+  <nav class="flex-1 p-2 space-y-1">
+    <% const nav = [
+      { href: '/dashboard',   label: 'Dashboard',  icon: 'M3 12l9-9 9 9M4 10v10h16V10' },
+      { href: '/inbox',       label: 'Team Inbox', icon: 'M3 8l9 6 9-6M3 8v10h18V8M3 8l9-5 9 5' },
+      { href: '/contacts',    label: 'Contacts',   icon: 'M16 11a4 4 0 10-8 0 4 4 0 008 0zM2 20c0-3 4-5 10-5s10 2 10 5' },
+      { href: '/campaigns',   label: 'Campaigns',  icon: 'M3 11l18-8-8 18-2-8-8-2z' },
+      { href: '/templates',   label: 'Templates',  icon: 'M4 4h16v4H4zM4 12h16v4H4zM4 20h10v0H4z' },
+      { href: '/chatbot',     label: 'Chatbot',    icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm-3 9h.01M15 12h.01' }
+    ]; %>
+    <% nav.forEach(item => {
+         const active = currentPath && currentPath.startsWith(item.href);
+    %>
+      <a href="<%= item.href %>"
+         class="sidebar-link <%= active ? 'sidebar-link-active' : '' %>">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="<%= item.icon %>" />
+        </svg>
+        <span x-show="sidebarOpen" class="truncate"><%= item.label %></span>
+      </a>
+    <% }); %>
+  </nav>
+
+  <div class="p-2 border-t border-brand-700">
+    <button type="button" @click="sidebarOpen = !sidebarOpen"
+            class="sidebar-link w-full">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <span x-show="sidebarOpen">Collapse</span>
+    </button>
+  </div>
+</aside>
